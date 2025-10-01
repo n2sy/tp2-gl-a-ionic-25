@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GestionCourse } from '../services/gestion-course';
 import { AlertController, ToastController } from '@ionic/angular';
+import { Course } from '../models/course.model';
 
 @Component({
   selector: 'app-details-course',
@@ -10,13 +11,16 @@ import { AlertController, ToastController } from '@ionic/angular';
   standalone: false,
 })
 export class DetailsCoursePage implements OnInit {
+  selectedCourse: Course;
   private actRoute = inject(ActivatedRoute);
   private courseSer = inject(GestionCourse);
   private router = inject(Router);
   private alertCtrl = inject(AlertController);
   private toastController = inject(ToastController);
   ngOnInit() {
-    console.log(this.actRoute.snapshot.paramMap.get('id'));
+    this.selectedCourse = this.courseSer.getCourseById(
+      this.actRoute.snapshot.paramMap.get('id')
+    );
   }
 
   async presentAlert() {

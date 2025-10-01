@@ -33,7 +33,9 @@ export class GestionCourse {
     return this.allCourses;
   }
 
-  getCourseById(idCourse) {}
+  getCourseById(idCourse) {
+    return this.allCourses.find((element) => element.id == idCourse);
+  }
 
   deleteCourse(idCourse) {
     let i = this.allCourses.findIndex((element) => element.id == idCourse);
